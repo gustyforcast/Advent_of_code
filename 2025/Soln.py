@@ -35,43 +35,25 @@ def d1p1():
 
 def d1p2():
 # Day 1 Part 2
-    initial_value = 50
-    current_value = initial_value
+    position = 50
     numbers_it_isnt = [2253, 6698, 7375, 7848, 7171, 7308]
-    code_2 = 0
-    # with open(f"d1p1_input.txt", "r") as f:
-        # for line in f.readlines():
-    test = ["R1000", "L1000", "L50", "R1", "L1", "L1", "R1", "R100", "R1"]
+    p2 = 0
+    with open(f"d1p1_input.txt", "r") as f:
+        for line in f.readlines():
+            direction = str(line[0])
+            rotation = int(line[1:])
 
-    for line in test:
-        direction = str(line[0])
-        rotation = int(line[1:])%100
-        num_rotations = int(line[1:])//100
+            for _ in range(rotation):
+                if direction=="L":
+                    position = (position - 1 + 100)%100
+                else:
+                    position = (position + 1)%100
 
-
-
-
-        code_2 += num_rotations
-
-        if direction == "L":
-            out_rotate = -1*rotation
-        else:
-            out_rotate = rotation
-
-        current_value += out_rotate
+                if position==0:
+                    p2+=1
 
 
-        if current_value >= 100:
-            current_value -= 100
-            code_2 += 1
-        elif current_value < 0:
-            current_value += 100
-            code_2 += 1
-        elif current_value == 0:
-            code_2 += 1
-        print(F"current code = {code_2}")
-    print(f"Total = {code_2}")
-    # print(code_2 in numbers_it_isnt)
+    print(p2)
 
 
 def d2p1():
@@ -104,4 +86,4 @@ def d2p1():
 
 
 if __name__ == "__main__":
-    d1p2()
+    d2p1()
